@@ -1,0 +1,172 @@
+using System;
+
+class Program
+{
+    static string[,] vehiculos = new string[10, 3];
+
+    static void Main(string[] args)
+    {
+        for (int i = 0; i < 10; i++)
+        {
+            for (int j = 0; j < 3; j++)
+            {
+                vehiculos[i, j] = "";
+            }
+        }
+
+        int opc;
+
+        do
+        {
+            Console.Clear();
+            Console.WriteLine("===== MENU PRINCIPAL =====");
+            Console.WriteLine("1- Registrar vehículos");
+            Console.WriteLine("2- Mostrar vehículos");
+            Console.WriteLine("3- Actualizar vehículos");
+            Console.WriteLine("4- Eliminar vehículos");
+            Console.WriteLine("5- Salir");
+            Console.Write("Digite una opción: ");
+            opc = Convert.ToInt32(Console.ReadLine());
+
+            switch (opc)
+            {
+                case 1:
+                    Console.Clear();
+                    Console.WriteLine("REGISTRAR VEHÍCULOS");
+                    RegistrarVehiculos();
+                    Console.WriteLine("\nPresione una tecla para regresar al menú...");
+                    Console.ReadKey();
+                    break;
+
+                case 2:
+                    Console.Clear();
+                    Console.WriteLine("MOSTRAR VEHÍCULOS");
+                    MostrarVehiculos();
+                    Console.WriteLine("\nPresione una tecla para regresar al menú...");
+                    Console.ReadKey();
+                    break;
+
+                case 3:
+                    Console.Clear();
+                    Console.WriteLine("ACTUALIZAR VEHÍCULOS");
+                    ActualizarVehiculos();
+                    Console.WriteLine("\nPresione una tecla para regresar al menú...");
+                    Console.ReadKey();
+                    break;
+
+                case 4:
+                    Console.Clear();
+                    Console.WriteLine("ELIMINAR VEHÍCULOS");
+                    EliminarVehiculos();
+                    Console.WriteLine("\nPresione una tecla para regresar al menú...");
+                    Console.ReadKey();
+                    break;
+
+                case 5:
+                    Console.WriteLine("Saliendo del programa...");
+                    break;
+
+                default:
+                    Console.WriteLine("Opción no válida.");
+                    Console.ReadKey();
+                    break;
+            }
+
+        } while (opc != 5);
+    }
+
+    static void RegistrarVehiculos()
+    {
+        for (int i = 0; i < 10; i++)
+        {
+            if (vehiculos[i, 0] == "")
+            {
+                Console.Write("Número de placa: ");
+                vehiculos[i, 0] = Console.ReadLine();
+
+                Console.Write("Propietario: ");
+                vehiculos[i, 1] = Console.ReadLine();
+
+                Console.Write("Marca: ");
+                vehiculos[i, 2] = Console.ReadLine();
+
+                Console.WriteLine("\nVehículo registrado con éxito.");
+                return;
+            }
+        }
+
+        Console.WriteLine("No hay más espacio para almacenar registros.");
+    }
+
+    static void MostrarVehiculos()
+    {
+        Console.WriteLine("----------------------------------------------");
+        Console.WriteLine("PLACA\t\tPROPIETARIO\t\tMARCA");
+        Console.WriteLine("----------------------------------------------");
+
+        bool hayRegistros = false;
+
+        for (int i = 0; i < 10; i++)
+        {
+            if (vehiculos[i, 0] != "")
+            {
+                Console.WriteLine(vehiculos[i, 0] + "\t\t" +
+                                  vehiculos[i, 1] + "\t\t" +
+                                  vehiculos[i, 2]);
+                hayRegistros = true;
+            }
+        }
+
+        if (!hayRegistros)
+        {
+            Console.WriteLine("No hay vehículos registrados.");
+        }
+    }
+
+    static void ActualizarVehiculos()
+    {
+        Console.Write("Digite la placa del vehículo: ");
+        string placa = Console.ReadLine();
+
+        for (int i = 0; i < 10; i++)
+        {
+            if (vehiculos[i, 0] == placa)
+            {
+                Console.Write("Nueva placa: ");
+                vehiculos[i, 0] = Console.ReadLine();
+
+                Console.Write("Nuevo propietario: ");
+                vehiculos[i, 1] = Console.ReadLine();
+
+                Console.Write("Nueva marca: ");
+                vehiculos[i, 2] = Console.ReadLine();
+
+                Console.WriteLine("\nVehículo actualizado correctamente.");
+                return;
+            }
+        }
+
+        Console.WriteLine("Vehículo no encontrado.");
+    }
+
+    static void EliminarVehiculos()
+    {
+        Console.Write("Digite la placa del vehículo: ");
+        string placa = Console.ReadLine();
+
+        for (int i = 0; i < 10; i++)
+        {
+            if (vehiculos[i, 0] == placa)
+            {
+                vehiculos[i, 0] = "";
+                vehiculos[i, 1] = "";
+                vehiculos[i, 2] = "";
+
+                Console.WriteLine("\nVehículo eliminado correctamente.");
+                return;
+            }
+        }
+
+        Console.WriteLine("Vehículo no encontrado.");
+    }
+}

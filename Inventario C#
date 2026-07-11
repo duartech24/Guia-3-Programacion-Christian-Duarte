@@ -1,0 +1,156 @@
+using System;
+
+class Program
+{
+    static string[,] productos = new string[10, 3];
+
+    static void Main(string[] args)
+    {
+        int opc;
+
+        do
+        {
+            Console.Clear();
+            Console.WriteLine("===== MENU PRINCIPAL =====");
+            Console.WriteLine("1- Registrar productos");
+            Console.WriteLine("2- Mostrar productos");
+            Console.WriteLine("3- Actualizar productos");
+            Console.WriteLine("4- Eliminar productos");
+            Console.WriteLine("5- Salir");
+            Console.Write("Digite una opción: ");
+            opc = Convert.ToInt32(Console.ReadLine());
+
+            switch (opc)
+            {
+                case 1:
+                    Console.Clear();
+                    Console.WriteLine("REGISTRAR PRODUCTOS");
+                    RegistrarProductos();
+                    Pausa();
+                    break;
+
+                case 2:
+                    Console.Clear();
+                    Console.WriteLine("MOSTRAR PRODUCTOS");
+                    MostrarProductos();
+                    Pausa();
+                    break;
+
+                case 3:
+                    Console.Clear();
+                    Console.WriteLine("ACTUALIZAR PRODUCTOS");
+                    ActualizarProductos();
+                    Pausa();
+                    break;
+
+                case 4:
+                    Console.Clear();
+                    Console.WriteLine("ELIMINAR PRODUCTOS");
+                    EliminarProductos();
+                    Pausa();
+                    break;
+
+                case 5:
+                    Console.WriteLine("Saliendo del programa...");
+                    break;
+
+                default:
+                    Console.WriteLine("Opción no válida.");
+                    Pausa();
+                    break;
+            }
+
+        } while (opc != 5);
+    }
+
+    static void RegistrarProductos()
+    {
+        for (int i = 0; i < 10; i++)
+        {
+            if (string.IsNullOrEmpty(productos[i, 0]))
+            {
+                Console.Write("Código: ");
+                productos[i, 0] = Console.ReadLine();
+
+                Console.Write("Nombre: ");
+                productos[i, 1] = Console.ReadLine();
+
+                Console.Write("Cantidad: ");
+                productos[i, 2] = Console.ReadLine();
+
+                Console.WriteLine("\nProducto registrado con éxito.");
+                return;
+            }
+        }
+
+        Console.WriteLine("No hay más espacio para almacenar registros.");
+    }
+
+    static void MostrarProductos()
+    {
+        Console.WriteLine("--------------------------------------------");
+        Console.WriteLine("CODIGO\t\tNOMBRE\t\tCANTIDAD");
+        Console.WriteLine("--------------------------------------------");
+
+        for (int i = 0; i < 10; i++)
+        {
+            if (!string.IsNullOrEmpty(productos[i, 0]))
+            {
+                Console.WriteLine($"{productos[i, 0]}\t\t{productos[i, 1]}\t\t{productos[i, 2]}");
+            }
+        }
+    }
+
+    static void ActualizarProductos()
+    {
+        Console.Write("Digite el código del producto: ");
+        string codigo = Console.ReadLine();
+
+        for (int i = 0; i < 10; i++)
+        {
+            if (productos[i, 0] == codigo)
+            {
+                Console.Write("Nuevo Código: ");
+                productos[i, 0] = Console.ReadLine();
+
+                Console.Write("Nuevo Nombre: ");
+                productos[i, 1] = Console.ReadLine();
+
+                Console.Write("Nueva Cantidad: ");
+                productos[i, 2] = Console.ReadLine();
+
+                Console.WriteLine("Producto actualizado correctamente.");
+                return;
+            }
+        }
+
+        Console.WriteLine("Producto no encontrado.");
+    }
+
+    static void EliminarProductos()
+    {
+        Console.Write("Digite el código del producto: ");
+        string codigo = Console.ReadLine();
+
+        for (int i = 0; i < 10; i++)
+        {
+            if (productos[i, 0] == codigo)
+            {
+                productos[i, 0] = "";
+                productos[i, 1] = "";
+                productos[i, 2] = "";
+
+                Console.WriteLine("Producto eliminado correctamente.");
+                return;
+            }
+        }
+
+        Console.WriteLine("Producto no encontrado.");
+    }
+
+    static void Pausa()
+    {
+        Console.WriteLine("\nPresione una tecla para regresar al menú...");
+        Console.ReadKey();
+    }
+}
